@@ -6,15 +6,15 @@ import (
 
 	"github.com/hashicorp/terraform/helper/resource"
 
-	security "github.com/nttcom/eclcloud/v3/ecl/security_order/v3/network_based_device_single"
+	security "github.com/nttcom/eclcloud/v3/ecl/security_order/v4/network_based_device_single"
 
 	"github.com/nttcom/terraform-provider-ecl/ecl/testhelper/mock"
 )
 
-const SoIDOfWAFUpdate = "FGWAF_809F858574E94699952D0D7E7C58C81C"
-const SoIDOfWAFDelete = "FGWAF_F2349100C7D24EF3ACD6B9A9F91FD220"
+const SoIDOfWAFUpdateV4 = "FGWAF_809F858574E94699952D0D7E7C58C81C"
+const SoIDOfWAFDeleteV4 = "FGWAF_F2349100C7D24EF3ACD6B9A9F91FD220"
 
-func TestMockedAccSecurityV3NetworkBasedWAFSingle_basic(t *testing.T) {
+func TestMockedAccSecurityV4NetworkBasedWAFSingle_basic(t *testing.T) {
 	var sd security.SingleDevice
 
 	mc := mock.NewMockController()
@@ -23,67 +23,67 @@ func TestMockedAccSecurityV3NetworkBasedWAFSingle_basic(t *testing.T) {
 	postKeystoneResponse := fmt.Sprintf(fakeKeystonePostTmpl, mc.Endpoint(), OS_REGION_NAME)
 	mc.Register(t, "keystone", "/v3/auth/tokens", postKeystoneResponse)
 
-	mc.Register(t, "waf", "/ecl-api/devices", testMockSecurityV3NetworkBasedWAFSingleListDevicesAfterCreate)
-	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/devices/%s/interfaces", expectedNewSingleDeviceUUID), testMockSecurityV3NetworkBasedWAFSingleListDevicesAfterCreate)
+	mc.Register(t, "waf", "/ecl-api/v4/devices", testMockSecurityV4NetworkBasedWAFSingleListDevicesAfterCreate)
+	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/v4/devices/%s/interfaces", expectedNewSingleDeviceUUIDV4), testMockSecurityV4NetworkBasedWAFSingleListDevicesAfterCreate)
 
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFDeviceGet", testMockSecurityV3NetworkBasedWAFSingleListBeforeCreate)
-	mc.Register(t, "waf", "/API/SoEntryFGWAF", testMockSecurityV3NetworkBasedWAFSingleCreate)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFOrderProgressRate", testMockSecurityV3NetworkBasedWAFSingleGetProcessingAfterCreate)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFOrderProgressRate", testMockSecurityV3NetworkBasedWAFSingleGetCompleteActiveAfterCreate)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFDeviceGet", testMockSecurityV3NetworkBasedWAFSingleListAfterCreate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFDeviceGet", testMockSecurityV4NetworkBasedWAFSingleListBeforeCreate)
+	mc.Register(t, "waf", "/API/v4/SoEntryFGWAF", testMockSecurityV4NetworkBasedWAFSingleCreate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFOrderProgressRate", testMockSecurityV4NetworkBasedWAFSingleGetProcessingAfterCreate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFOrderProgressRate", testMockSecurityV4NetworkBasedWAFSingleGetCompleteActiveAfterCreate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFDeviceGet", testMockSecurityV4NetworkBasedWAFSingleListAfterCreate)
 
-	mc.Register(t, "waf", "/API/SoEntryFGWAF", testMockSecurityV3NetworkBasedWAFSingleUpdate)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFOrderProgressRate", testMockSecurityV3NetworkBasedWAFSingleGetProcessingAfterUpdate)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFOrderProgressRate", testMockSecurityV3NetworkBasedWAFSingleGetCompleteActiveAfterUpdate)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFDeviceGet", testMockSecurityV3NetworkBasedWAFSingleListAfterUpdate)
+	mc.Register(t, "waf", "/API/v4/SoEntryFGWAF", testMockSecurityV4NetworkBasedWAFSingleUpdate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFOrderProgressRate", testMockSecurityV4NetworkBasedWAFSingleGetProcessingAfterUpdate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFOrderProgressRate", testMockSecurityV4NetworkBasedWAFSingleGetCompleteActiveAfterUpdate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFDeviceGet", testMockSecurityV4NetworkBasedWAFSingleListAfterUpdate)
 
-	mc.Register(t, "waf", "/API/SoEntryFGWAF", testMockSecurityV3NetworkBasedWAFSingleDelete)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFOrderProgressRate", testMockSecurityV3NetworkBasedWAFSingleProcessingAfterDelete)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFOrderProgressRate", testMockSecurityV3NetworkBasedWAFSingleGetDeleteComplete)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFDeviceGet", testMockSecurityV3NetworkBasedWAFSingleListAfterDelete)
+	mc.Register(t, "waf", "/API/v4/SoEntryFGWAF", testMockSecurityV4NetworkBasedWAFSingleDelete)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFOrderProgressRate", testMockSecurityV4NetworkBasedWAFSingleProcessingAfterDelete)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFOrderProgressRate", testMockSecurityV4NetworkBasedWAFSingleGetDeleteComplete)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFDeviceGet", testMockSecurityV4NetworkBasedWAFSingleListAfterDelete)
 
 	mc.StartServer(t)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:     func() { testAccPreCheckSecurity(t) },
 		Providers:    testAccProviders,
-		CheckDestroy: testAccCheckSecurityV3NetworkBasedWAFSingleDestroy,
+		CheckDestroy: testAccCheckSecurityV4NetworkBasedWAFSingleDestroy,
 		Steps: []resource.TestStep{
 			resource.TestStep{
-				Config: testMockedAccSecurityV3NetworkBasedWAFSingleBasic,
+				Config: testMockedAccSecurityV4NetworkBasedWAFSingleBasic,
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckSecurityV3NetworkBasedWAFSingleExists(
-						"ecl_security_network_based_waf_single_v3.waf_1", &sd),
+					testAccCheckSecurityV4NetworkBasedWAFSingleExists(
+						"ecl_security_network_based_waf_single_v4.waf_1", &sd),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "locale", "ja"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "locale", "ja"),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "operating_mode", "WAF"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "operating_mode", "WAF"),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "license_kind", "02"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "license_kind", "02"),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "az_group", OS_DEFAULT_ZONE),
+						"ecl_security_network_based_waf_single_v4.waf_1", "az_group", OS_DEFAULT_ZONE),
 				),
 			},
 			resource.TestStep{
-				Config: testMockedAccSecurityV3NetworkBasedWAFSingleUpdate,
+				Config: testMockedAccSecurityV4NetworkBasedWAFSingleUpdate,
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckSecurityV3NetworkBasedWAFSingleExists(
-						"ecl_security_network_based_waf_single_v3.waf_1", &sd),
+					testAccCheckSecurityV4NetworkBasedWAFSingleExists(
+						"ecl_security_network_based_waf_single_v4.waf_1", &sd),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "locale", "en"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "locale", "en"),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "operating_mode", "WAF"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "operating_mode", "WAF"),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "license_kind", "08"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "license_kind", "08"),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "az_group", OS_DEFAULT_ZONE),
+						"ecl_security_network_based_waf_single_v4.waf_1", "az_group", OS_DEFAULT_ZONE),
 				),
 			},
 		},
 	})
 }
 
-func TestMockedAccSecurityV3NetworkBasedWAFSingleUpdateInterface(t *testing.T) {
+func TestMockedAccSecurityV4NetworkBasedWAFSingleUpdateInterface(t *testing.T) {
 	var sd security.SingleDevice
 
 	mc := mock.NewMockController()
@@ -92,75 +92,75 @@ func TestMockedAccSecurityV3NetworkBasedWAFSingleUpdateInterface(t *testing.T) {
 	postKeystoneResponse := fmt.Sprintf(fakeKeystonePostTmpl, mc.Endpoint(), OS_REGION_NAME)
 	mc.Register(t, "keystone", "/v3/auth/tokens", postKeystoneResponse)
 
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFDeviceGet", testMockSecurityV3NetworkBasedWAFSingleListBeforeCreate)
-	mc.Register(t, "waf", "/API/SoEntryFGWAF", testMockSecurityV3NetworkBasedWAFSingleCreate)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFOrderProgressRate", testMockSecurityV3NetworkBasedWAFSingleGetProcessingAfterCreate)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFOrderProgressRate", testMockSecurityV3NetworkBasedWAFSingleGetCompleteActiveAfterCreate)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFDeviceGet", testMockSecurityV3NetworkBasedWAFSingleListAfterCreate)
-	mc.Register(t, "waf", "/ecl-api/devices", testMockSecurityV3NetworkBasedWAFSingleListDevicesAfterCreate)
-	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/devices/%s/interfaces", expectedNewSingleDeviceUUID), testMockSecurityV3NetworkBasedWAFSingleListDeviceInterfacesAfterCreate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFDeviceGet", testMockSecurityV4NetworkBasedWAFSingleListBeforeCreate)
+	mc.Register(t, "waf", "/API/v4/SoEntryFGWAF", testMockSecurityV4NetworkBasedWAFSingleCreate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFOrderProgressRate", testMockSecurityV4NetworkBasedWAFSingleGetProcessingAfterCreate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFOrderProgressRate", testMockSecurityV4NetworkBasedWAFSingleGetCompleteActiveAfterCreate)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFDeviceGet", testMockSecurityV4NetworkBasedWAFSingleListAfterCreate)
+	mc.Register(t, "waf", "/ecl-api/v4/devices", testMockSecurityV4NetworkBasedWAFSingleListDevicesAfterCreate)
+	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/v4/devices/%s/interfaces", expectedNewSingleDeviceUUIDV4), testMockSecurityV4NetworkBasedWAFSingleListDeviceInterfacesAfterCreate)
 
-	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/ports/waf/%s", expectedNewSingleDeviceHostName), testMockSecurityV3NetworkBasedWAFSingleUpdateInterface)
-	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/process/%d/status", ProcessIDOfUpdateInterface), testMockSecurityV3NetworkBasedWAFSingleGetProcessingAfterUpdateInterface)
-	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/process/%d/status", ProcessIDOfUpdateInterface), testMockSecurityV3NetworkBasedWAFSingleGetCompleteActiveAfterUpdateInterface)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFDeviceGet", testMockSecurityV3NetworkBasedWAFSingleListAfterInterfaceUpdate)
-	mc.Register(t, "waf", "/ecl-api/devices", testMockSecurityV3NetworkBasedWAFSingleListDevicesAfterUpdate)
-	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/devices/%s/interfaces", expectedNewSingleDeviceUUID), testMockSecurityV3NetworkBasedWAFSingleListDeviceInterfacesAfterUpdate)
+	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/v4/ports/waf/%s", expectedNewSingleDeviceHostNameV4), testMockSecurityV4NetworkBasedWAFSingleUpdateInterface)
+	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/v4/process/%s/status", ProcessIDOfUpdateInterfaceV4), testMockSecurityV4NetworkBasedWAFSingleGetProcessingAfterUpdateInterface)
+	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/v4/process/%s/status", ProcessIDOfUpdateInterfaceV4), testMockSecurityV4NetworkBasedWAFSingleGetCompleteActiveAfterUpdateInterface)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFDeviceGet", testMockSecurityV4NetworkBasedWAFSingleListAfterInterfaceUpdate)
+	mc.Register(t, "waf", "/ecl-api/v4/devices", testMockSecurityV4NetworkBasedWAFSingleListDevicesAfterUpdate)
+	mc.Register(t, "waf", fmt.Sprintf("/ecl-api/v4/devices/%s/interfaces", expectedNewSingleDeviceUUIDV4), testMockSecurityV4NetworkBasedWAFSingleListDeviceInterfacesAfterUpdate)
 
-	mc.Register(t, "waf", "/API/SoEntryFGWAF", testMockSecurityV3NetworkBasedWAFSingleDelete)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFOrderProgressRate", testMockSecurityV3NetworkBasedWAFSingleProcessingAfterDelete)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFOrderProgressRate", testMockSecurityV3NetworkBasedWAFSingleGetDeleteComplete)
-	mc.Register(t, "waf", "/API/ScreenEventFGWAFDeviceGet", testMockSecurityV3NetworkBasedWAFSingleListAfterDelete)
+	mc.Register(t, "waf", "/API/v4/SoEntryFGWAF", testMockSecurityV4NetworkBasedWAFSingleDelete)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFOrderProgressRate", testMockSecurityV4NetworkBasedWAFSingleProcessingAfterDelete)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFOrderProgressRate", testMockSecurityV4NetworkBasedWAFSingleGetDeleteComplete)
+	mc.Register(t, "waf", "/API/v4/ScreenEventFGWAFDeviceGet", testMockSecurityV4NetworkBasedWAFSingleListAfterDelete)
 
 	mc.StartServer(t)
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:     func() { testAccPreCheckSecurity(t) },
 		Providers:    testAccProviders,
-		CheckDestroy: testAccCheckSecurityV3NetworkBasedWAFSingleDestroy,
+		CheckDestroy: testAccCheckSecurityV4NetworkBasedWAFSingleDestroy,
 		Steps: []resource.TestStep{
 			resource.TestStep{
-				Config: testMockedAccSecurityV3NetworkBasedWAFSingleBasic,
+				Config: testMockedAccSecurityV4NetworkBasedWAFSingleBasic,
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckSecurityV3NetworkBasedWAFSingleExists(
-						"ecl_security_network_based_waf_single_v3.waf_1", &sd),
+					testAccCheckSecurityV4NetworkBasedWAFSingleExists(
+						"ecl_security_network_based_waf_single_v4.waf_1", &sd),
 				),
 			},
 			resource.TestStep{
-				Config: testMockedAccSecurityV3NetworkBasedWAFSingleUpdateInterface,
+				Config: testMockedAccSecurityV4NetworkBasedWAFSingleUpdateInterface,
 				Check: resource.ComposeTestCheckFunc(
-					testAccCheckSecurityV3NetworkBasedWAFSingleExists(
-						"ecl_security_network_based_waf_single_v3.waf_1", &sd),
+					testAccCheckSecurityV4NetworkBasedWAFSingleExists(
+						"ecl_security_network_based_waf_single_v4.waf_1", &sd),
 
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "port.0.ip_address", "192.168.1.50"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "port.0.ip_address", "172.20.12.3"),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "port.0.network_id", "dummyNetwork1"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "port.0.network_id", "dummyNetwork1"),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "port.0.subnet_id", "dummySubnet1"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "port.0.subnet_id", "dummySubnet1"),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "port.0.mtu", "1500"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "port.0.mtu", "1500"),
 					resource.TestCheckResourceAttr(
-						"ecl_security_network_based_waf_single_v3.waf_1", "port.0.comment", "port 0 comment"),
+						"ecl_security_network_based_waf_single_v4.waf_1", "port.0.comment", "port 0 comment"),
 
 					// resource.TestCheckResourceAttr(
-					// 	"ecl_security_network_based_waf_single_v3.waf_1", "port.3.ip_address", "192.168.2.50"),
+					// 	"ecl_security_network_based_waf_single_v4.waf_1", "port.3.ip_address", "172.20.13.3"),
 					// resource.TestCheckResourceAttr(
-					// 	"ecl_security_network_based_waf_single_v3.waf_1", "port.3.network_id", "dummyNetwork2"),
+					// 	"ecl_security_network_based_waf_single_v4.waf_1", "port.3.network_id", "dummyNetwork2"),
 					// resource.TestCheckResourceAttr(
-					// 	"ecl_security_network_based_waf_single_v3.waf_1", "port.3.subnet_id", "dummySubnet2"),
+					// 	"ecl_security_network_based_waf_single_v4.waf_1", "port.3.subnet_id", "dummySubnet2"),
 					// resource.TestCheckResourceAttr(
-					// 	"ecl_security_network_based_waf_single_v3.waf_1", "port.3.mtu", "1500"),
+					// 	"ecl_security_network_based_waf_single_v4.waf_1", "port.3.mtu", "1500"),
 					// resource.TestCheckResourceAttr(
-					// 	"ecl_security_network_based_waf_single_v3.waf_1", "port.3.comment", "port 3 comment"),
+					// 	"ecl_security_network_based_waf_single_v4.waf_1", "port.3.comment", "port 3 comment"),
 				),
 			},
 		},
 	})
 }
 
-var testMockedAccSecurityV3NetworkBasedWAFSingleBasic = fmt.Sprintf(`
-resource "ecl_security_network_based_waf_single_v3" "waf_1" {
+var testMockedAccSecurityV4NetworkBasedWAFSingleBasic = fmt.Sprintf(`
+resource "ecl_security_network_based_waf_single_v4" "waf_1" {
 	tenant_id = "%s"
 	locale = "ja"
 	license_kind = "02"
@@ -171,8 +171,8 @@ resource "ecl_security_network_based_waf_single_v3" "waf_1" {
 	OS_DEFAULT_ZONE,
 )
 
-var testMockedAccSecurityV3NetworkBasedWAFSingleUpdate = fmt.Sprintf(`
-resource "ecl_security_network_based_waf_single_v3" "waf_1" {
+var testMockedAccSecurityV4NetworkBasedWAFSingleUpdate = fmt.Sprintf(`
+resource "ecl_security_network_based_waf_single_v4" "waf_1" {
 	tenant_id = "%s"
 	locale = "en"
 	license_kind = "08"
@@ -183,9 +183,9 @@ resource "ecl_security_network_based_waf_single_v3" "waf_1" {
 	OS_DEFAULT_ZONE,
 )
 
-var testMockedAccSecurityV3NetworkBasedWAFSingleUpdateInterface = fmt.Sprintf(`
+var testMockedAccSecurityV4NetworkBasedWAFSingleUpdateInterface = fmt.Sprintf(`
 
-resource "ecl_security_network_based_waf_single_v3" "waf_1" {
+resource "ecl_security_network_based_waf_single_v4" "waf_1" {
 	tenant_id = "%s"
 	locale = "ja"
 	license_kind = "02"
@@ -193,8 +193,8 @@ resource "ecl_security_network_based_waf_single_v3" "waf_1" {
 
   port {
       enable = "true"
-      ip_address = "192.168.1.50"
-      ip_address_prefix = 24
+      ip_address = "172.20.12.3"
+      ip_address_prefix = 29
       network_id = "dummyNetwork1"
       subnet_id = "dummySubnet1"
       mtu = "1500"
@@ -206,7 +206,7 @@ resource "ecl_security_network_based_waf_single_v3" "waf_1" {
 	OS_DEFAULT_ZONE,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleListBeforeCreate = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleListBeforeCreate = fmt.Sprintf(`
 request:
     method: GET
 response:
@@ -229,7 +229,7 @@ newStatus: PreCreate
 	OS_DEFAULT_ZONE,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleListAfterCreate = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleListAfterCreate = fmt.Sprintf(`
 request:
     method: GET
 response:
@@ -259,7 +259,7 @@ expectedStatus:
 	OS_DEFAULT_ZONE,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleListDevicesAfterCreate = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleListDevicesAfterCreate = fmt.Sprintf(`
 request:
     method: GET
 response:
@@ -268,21 +268,21 @@ response:
         {
           "devices": [
             {
-              "msa_device_id": "CES11810",
+              "device_id": "CES11810",
               "os_server_id": "392a90bf-2c1b-45fd-8221-096894fff39d",
               "os_server_name": "WAF-CES11878",
               "os_availability_zone": "%s",
               "os_admin_username": "jp4_sdp_mss_utm_admin",
-              "msa_device_type": "WAF",
+              "device_type": "WAF",
               "os_server_status": "ACTIVE"
             },
             {
-              "msa_device_id": "CES11811",
+              "device_id": "CES11811",
               "os_server_id": "12768064-e7c9-44d1-b01d-e66f138a278e",
               "os_server_name": "WAF-CES11816",
               "os_availability_zone": "%s",
               "os_admin_username": "jp4_sdp_mss_utm_admin",
-              "msa_device_type": "WAF",
+              "device_type": "WAF",
               "os_server_status": "ACTIVE"
             }
           ]
@@ -295,7 +295,7 @@ expectedStatus:
 	OS_DEFAULT_ZONE,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleListDevicesAfterUpdate = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleListDevicesAfterUpdate = fmt.Sprintf(`
 request:
     method: GET
 response:
@@ -304,21 +304,21 @@ response:
         {
           "devices": [
             {
-              "msa_device_id": "CES11810",
+              "device_id": "CES11810",
               "os_server_id": "392a90bf-2c1b-45fd-8221-096894fff39d",
               "os_server_name": "WAF-CES11878",
               "os_availability_zone": "%s",
               "os_admin_username": "jp4_sdp_mss_utm_admin",
-              "msa_device_type": "WAF",
+              "device_type": "WAF",
               "os_server_status": "ACTIVE"
             },
             {
-              "msa_device_id": "CES11811",
+              "device_id": "CES11811",
               "os_server_id": "12768064-e7c9-44d1-b01d-e66f138a278e",
               "os_server_name": "WAF-CES11816",
               "os_availability_zone": "%s",
               "os_admin_username": "jp4_sdp_mss_utm_admin",
-              "msa_device_type": "WAF",
+              "device_type": "WAF",
               "os_server_status": "ACTIVE"
             }
           ]
@@ -330,7 +330,7 @@ expectedStatus:
 	OS_DEFAULT_ZONE,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleListDeviceInterfacesAfterCreate = `
+var testMockSecurityV4NetworkBasedWAFSingleListDeviceInterfacesAfterCreate = `
 request:
     method: GET
 response:
@@ -345,7 +345,7 @@ expectedStatus:
     - Updated
 `
 
-var testMockSecurityV3NetworkBasedWAFSingleListDeviceInterfacesAfterUpdate = `
+var testMockSecurityV4NetworkBasedWAFSingleListDeviceInterfacesAfterUpdate = `
 request:
     method: GET
 response:
@@ -354,8 +354,8 @@ response:
         {
           "device_interfaces": [
             {
-              "os_ip_address": "192.168.1.50",
-              "msa_port_id": "port2",
+              "os_ip_address": "172.20.12.3",
+              "port_id": "port2",
               "os_port_name": "port2-CES11892",
               "os_port_id": "82ebe045-9c9a-4088-8b33-cb0d590079aa",
               "os_network_id": "dummyNetwork1",
@@ -369,7 +369,7 @@ expectedStatus:
     - InterfaceIsUpdated
 `
 
-var testMockSecurityV3NetworkBasedWAFSingleListAfterDelete = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleListAfterDelete = fmt.Sprintf(`
 request:
     method: GET
 response:
@@ -391,7 +391,7 @@ expectedStatus:
 	OS_DEFAULT_ZONE,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleCreate = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleCreate = fmt.Sprintf(`
 request:
     method: POST
 response:
@@ -407,10 +407,10 @@ expectedStatus:
     - PreCreate
 newStatus: Creating
 `,
-	SoIDOfCreate,
+	SoIDOfCreateV4,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleGetProcessingAfterCreate = `
+var testMockSecurityV4NetworkBasedWAFSingleGetProcessingAfterCreate = `
 request:
     method: GET
 response:
@@ -428,7 +428,7 @@ counter:
     max: 3
 `
 
-var testMockSecurityV3NetworkBasedWAFSingleGetCompleteActiveAfterCreate = `
+var testMockSecurityV4NetworkBasedWAFSingleGetCompleteActiveAfterCreate = `
 request:
     method: GET
 response:
@@ -447,7 +447,7 @@ counter:
     min: 4
 `
 
-var testMockSecurityV3NetworkBasedWAFSingleDelete = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleDelete = fmt.Sprintf(`
 request:
     method: POST
 response:
@@ -465,10 +465,10 @@ expectedStatus:
     - InterfaceIsUpdated
 newStatus: Deleted
 `,
-	SoIDOfWAFDelete,
+	SoIDOfWAFDeleteV4,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleProcessingAfterDelete = `
+var testMockSecurityV4NetworkBasedWAFSingleProcessingAfterDelete = `
 request:
     method: GET
 response:
@@ -486,7 +486,7 @@ counter:
     max: 3
 `
 
-var testMockSecurityV3NetworkBasedWAFSingleGetDeleteComplete = `
+var testMockSecurityV4NetworkBasedWAFSingleGetDeleteComplete = `
 request:
     method: GET
 response:
@@ -504,7 +504,7 @@ counter:
     min: 4
 `
 
-var testMockSecurityV3NetworkBasedWAFSingleUpdate = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleUpdate = fmt.Sprintf(`
 request:
     method: POST
 response:
@@ -520,10 +520,10 @@ expectedStatus:
     - Created
 newStatus: Updating
 `,
-	SoIDOfWAFUpdate,
+	SoIDOfWAFUpdateV4,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleGetProcessingAfterUpdate = `
+var testMockSecurityV4NetworkBasedWAFSingleGetProcessingAfterUpdate = `
 request:
     method: GET
 response:
@@ -541,7 +541,7 @@ counter:
     max: 3
 `
 
-var testMockSecurityV3NetworkBasedWAFSingleGetCompleteActiveAfterUpdate = `
+var testMockSecurityV4NetworkBasedWAFSingleGetCompleteActiveAfterUpdate = `
 request:
     method: GET
 response:
@@ -560,7 +560,7 @@ counter:
     min: 4
 `
 
-var testMockSecurityV3NetworkBasedWAFSingleListAfterUpdate = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleListAfterUpdate = fmt.Sprintf(`
 request:
     method: GET
 response:
@@ -589,7 +589,7 @@ expectedStatus:
 	OS_DEFAULT_ZONE,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleListAfterInterfaceUpdate = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleListAfterInterfaceUpdate = fmt.Sprintf(`
 request:
     method: GET
 response:
@@ -618,24 +618,25 @@ expectedStatus:
 	OS_DEFAULT_ZONE,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleUpdateInterface = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleUpdateInterface = fmt.Sprintf(`
 request:
     method: PUT
+    body: '{"port":[{"comment":"port 0 comment","enable_port":"true","ip_address":"172.20.12.3/29","mtu":"1500","network_id":"dummyNetwork1","port_status":"up","subnet_id":"dummySubnet1"}]}'
 response:
     code: 200
     body: >
         {
             "message": "The process launch request has been accepted",
-            "processId": %d
+            "processId": "%s"
         }
 expectedStatus:
     - Created
 newStatus: InterfaceIsUpdating
 `,
-	ProcessIDOfUpdateInterface,
+	ProcessIDOfUpdateInterfaceV4,
 )
 
-var testMockSecurityV3NetworkBasedWAFSingleGetProcessingAfterUpdateInterface = `
+var testMockSecurityV4NetworkBasedWAFSingleGetProcessingAfterUpdateInterface = `
 request:
     method: GET
 response:
@@ -644,7 +645,7 @@ response:
         {
           "processInstance": {
             "processId": {
-              "id": 85385,
+              "id": "13c683cb-be44-4e38-b67c-666d532b1a06",
               "lastExecNumber": 1,
               "name": "ntt/FortiVA_Port_Management/Process_Manage_UTM_Interfaces/Process_Manage_UTM_Interfaces",
               "submissionType": "RUN"
@@ -660,7 +661,7 @@ response:
               "duration": 0,
               "endingDate": "2019-07-26 04:34:56.0",
               "execNumber": 1,
-              "processInstanceId": 85385,
+              "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
               "processName": "ntt/FortiVA_Port_Management/Process_Manage_UTM_Interfaces/Process_Manage_UTM_Interfaces",
               "startingDate": "2019-07-26 04:24:45.0",
               "status": "RUNNING",
@@ -670,7 +671,7 @@ response:
                   "endingDate": "2019-07-26 04:24:48.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:24:45.0",
                   "status": "ENDED",
                   "taskId": 1,
@@ -681,7 +682,7 @@ response:
                   "endingDate": "2019-07-26 04:26:49.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:24:48.0",
                   "status": "ENDED",
                   "taskId": 2,
@@ -692,7 +693,7 @@ response:
                   "endingDate": "2019-07-26 04:27:03.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:26:49.0",
                   "status": "ENDED",
                   "taskId": 3,
@@ -703,7 +704,7 @@ response:
                   "endingDate": "2019-07-26 04:27:13.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:27:03.0",
                   "status": "ENDED",
                   "taskId": 4,
@@ -714,7 +715,7 @@ response:
                   "endingDate": "2019-07-26 04:28:29.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:27:13.0",
                   "status": "ENDED",
                   "taskId": 5,
@@ -725,7 +726,7 @@ response:
                   "endingDate": "2019-07-26 04:29:50.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:28:29.0",
                   "status": "ENDED",
                   "taskId": 6,
@@ -736,7 +737,7 @@ response:
                   "endingDate": "2019-07-26 04:31:33.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:29:50.0",
                   "status": "ENDED",
                   "taskId": 7,
@@ -747,7 +748,7 @@ response:
                   "endingDate": "2019-07-26 04:31:47.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:31:33.0",
                   "status": "ENDED",
                   "taskId": 8,
@@ -758,7 +759,7 @@ response:
                   "endingDate": "2019-07-26 04:32:30.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:31:47.0",
                   "status": "ENDED",
                   "taskId": 9,
@@ -769,7 +770,7 @@ response:
                   "endingDate": "2019-07-26 04:32:56.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:32:30.0",
                   "status": "ENDED",
                   "taskId": 10,
@@ -780,7 +781,7 @@ response:
                   "endingDate": "2019-07-26 04:33:17.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:32:56.0",
                   "status": "ENDED",
                   "taskId": 11,
@@ -791,7 +792,7 @@ response:
                   "endingDate": "2019-07-26 04:33:28.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:33:17.0",
                   "status": "ENDED",
                   "taskId": 12,
@@ -802,7 +803,7 @@ response:
                   "endingDate": "2019-07-26 04:34:56.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:33:28.0",
                   "status": "ENDED",
                   "taskId": 13,
@@ -818,7 +819,7 @@ counter:
     max: 3
 `
 
-var testMockSecurityV3NetworkBasedWAFSingleGetCompleteActiveAfterUpdateInterface = `
+var testMockSecurityV4NetworkBasedWAFSingleGetCompleteActiveAfterUpdateInterface = `
 request:
     method: GET
 response:
@@ -827,7 +828,7 @@ response:
         {
           "processInstance": {
             "processId": {
-              "id": 85385,
+              "id": "13c683cb-be44-4e38-b67c-666d532b1a06",
               "lastExecNumber": 1,
               "name": "ntt/FortiVA_Port_Management/Process_Manage_UTM_Interfaces/Process_Manage_UTM_Interfaces",
               "submissionType": "RUN"
@@ -843,7 +844,7 @@ response:
               "duration": 0,
               "endingDate": "2019-07-26 04:34:56.0",
               "execNumber": 1,
-              "processInstanceId": 85385,
+              "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
               "processName": "ntt/FortiVA_Port_Management/Process_Manage_UTM_Interfaces/Process_Manage_UTM_Interfaces",
               "startingDate": "2019-07-26 04:24:45.0",
               "status": "ENDED",
@@ -853,7 +854,7 @@ response:
                   "endingDate": "2019-07-26 04:24:48.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:24:45.0",
                   "status": "ENDED",
                   "taskId": 1,
@@ -864,7 +865,7 @@ response:
                   "endingDate": "2019-07-26 04:26:49.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:24:48.0",
                   "status": "ENDED",
                   "taskId": 2,
@@ -875,7 +876,7 @@ response:
                   "endingDate": "2019-07-26 04:27:03.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:26:49.0",
                   "status": "ENDED",
                   "taskId": 3,
@@ -886,7 +887,7 @@ response:
                   "endingDate": "2019-07-26 04:27:13.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:27:03.0",
                   "status": "ENDED",
                   "taskId": 4,
@@ -897,7 +898,7 @@ response:
                   "endingDate": "2019-07-26 04:28:29.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:27:13.0",
                   "status": "ENDED",
                   "taskId": 5,
@@ -908,7 +909,7 @@ response:
                   "endingDate": "2019-07-26 04:29:50.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:28:29.0",
                   "status": "ENDED",
                   "taskId": 6,
@@ -919,7 +920,7 @@ response:
                   "endingDate": "2019-07-26 04:31:33.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:29:50.0",
                   "status": "ENDED",
                   "taskId": 7,
@@ -930,7 +931,7 @@ response:
                   "endingDate": "2019-07-26 04:31:47.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:31:33.0",
                   "status": "ENDED",
                   "taskId": 8,
@@ -941,7 +942,7 @@ response:
                   "endingDate": "2019-07-26 04:32:30.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:31:47.0",
                   "status": "ENDED",
                   "taskId": 9,
@@ -952,7 +953,7 @@ response:
                   "endingDate": "2019-07-26 04:32:56.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:32:30.0",
                   "status": "ENDED",
                   "taskId": 10,
@@ -963,7 +964,7 @@ response:
                   "endingDate": "2019-07-26 04:33:17.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:32:56.0",
                   "status": "ENDED",
                   "taskId": 11,
@@ -974,7 +975,7 @@ response:
                   "endingDate": "2019-07-26 04:33:28.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:33:17.0",
                   "status": "ENDED",
                   "taskId": 12,
@@ -985,7 +986,7 @@ response:
                   "endingDate": "2019-07-26 04:34:56.0",
                   "execNumber": 1,
                   "newParameters": {},
-                  "processInstanceId": 85385,
+                  "processInstanceId": "13c683cb-be44-4e38-b67c-666d532b1a06",
                   "startingDate": "2019-07-26 04:33:28.0",
                   "status": "ENDED",
                   "taskId": 13,
@@ -1002,7 +1003,7 @@ counter:
     min: 4
 `
 
-var testMockSecurityV3NetworkBasedWAFSingleListAfterUpdateInterface = fmt.Sprintf(`
+var testMockSecurityV4NetworkBasedWAFSingleListAfterUpdateInterface = fmt.Sprintf(`
 request:
     method: GET
 response:

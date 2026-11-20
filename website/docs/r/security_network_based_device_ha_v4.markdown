@@ -1,22 +1,22 @@
 ---
 layout: "ecl"
-page_title: "Enterprise Cloud: ecl_security_network_based_device_ha_v3"
-sidebar_current: "docs-ecl-security-network_based_device_ha-v3"
+page_title: "Enterprise Cloud: ecl_security_network_based_device_ha_v4"
+sidebar_current: "docs-ecl-security-network_based_device_ha-v4"
 description: |-
-  Manages a V3 Network Based Device(HA) resource within Enterprise Cloud.
+  Manages a V4 Network Based Device(HA) resource within Enterprise Cloud.
   If you are using V2 Security Service, please install v2.5.2 of terraform-provider-ecl.
 ---
 
-# ecl\_security\_network\_based\_device\_ha\_v3
+# ecl\_security\_network\_based\_device\_ha\_v4
 
-Manages a V3 Network Based Device(HA) resource within Enterprise Cloud.
+Manages a V4 Network Based Device(HA) resource within Enterprise Cloud.
 
 ## Example Usage
 
 ### Basic Device
 
 ```hcl
-resource "ecl_security_network_based_device_ha_v3" "ha_1" {
+resource "ecl_security_network_based_device_ha_v4" "ha_1" {
   tenant_id      = "f05b9eda-f1d8-46da-b34c-0d7ee7f1e7d9"
   locale         = "ja"
   operating_mode = "FW_HA"
@@ -48,7 +48,7 @@ resource "ecl_security_network_based_device_ha_v3" "ha_1" {
 - Change license_kind from 02 to 08
 
 ```hcl
-resource "ecl_security_network_based_device_ha_v3" "ha_1" {
+resource "ecl_security_network_based_device_ha_v4" "ha_1" {
   tenant_id      = "f05b9eda-f1d8-46da-b34c-0d7ee7f1e7d9"
   locale         = "en"
   operating_mode = "UTM_HA"
@@ -80,7 +80,7 @@ Note: You can use port from 4 to 7 on this device.
   by using actual index number in Terraform configurations.
 
 ```hcl
-resource "ecl_security_network_based_device_ha_v3" "ha_1" {
+resource "ecl_security_network_based_device_ha_v4" "ha_1" {
   tenant_id      = "f05b9eda-f1d8-46da-b34c-0d7ee7f1e7d9"
   locale         = "ja"
   operating_mode = "FW_HA"
@@ -110,7 +110,6 @@ resource "ecl_security_network_based_device_ha_v3" "ha_1" {
     subnet_id   = "7ff85baa-cd0c-48c0-8a2f-967cf4d14e6a"
     mtu         = "1500"
     comment     = "port 0 comment"
-    enable_ping = "true"
 
     host_1_ip_address        = "10.0.0.51"
     host_1_ip_address_prefix = 24
@@ -139,7 +138,6 @@ resource "ecl_security_network_based_device_ha_v3" "ha_1" {
     subnet_id   = "482e5597-1536-4bc8-a8d9-51338adca3c8"
     mtu         = "1500"
     comment     = "port 3 comment"
-    enable_ping = "true"
 
     host_1_ip_address        = "10.0.1.51"
     host_1_ip_address_prefix = 24
@@ -170,7 +168,7 @@ resource "ecl_security_network_based_device_ha_v3" "ha_1" {
 ### Detach all port from network
 
 ```hcl
-resource "ecl_security_network_based_device_ha_v3" "ha_1" {
+resource "ecl_security_network_based_device_ha_v4" "ha_1" {
   tenant_id      = "f05b9eda-f1d8-46da-b34c-0d7ee7f1e7d9"
   locale         = "ja"
   operating_mode = "FW_HA"
@@ -275,16 +273,11 @@ The `port` block supports:
 
 * `network_id` - (Required in case enabling the port) Network ID to which the port is associated.
 
-* `subnet_id` - (Required in case enabling the port) UUID	Subnet IDto which the port is associated.
+* `subnet_id` - (Required in case enabling the port) Subnet ID to which the port is associated.
 
 * `mtu` - (Required in case enabling the port) MTU value in the configuration of the port.
 
 * `comment` - (Required in case enabling the port) Comments for the port.
-
-* `enable_ping` - (Required in case enabling the port)
-  Set "true" to enable ping response, "false" to disable ping response.
-
-  Note: Type of this value is "string".
 
 * `vrrp_grp_id` - (Required in case enabling the port)
   VRRP Group ID. This value must be in the range of "1" to "100".
