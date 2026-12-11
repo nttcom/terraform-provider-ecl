@@ -212,15 +212,15 @@ resource "ecl_security_network_based_device_ha_v4" "ha_1" {
 	host_2_az_group = "%s"
 
 	ha_link_1 {
-		network_id = "DummyNetwork1"
-		subnet_id = "DummySubnet1"
+		network_id = "dummyNetworkID1"
+		subnet_id = "dummySubnetID1"
 		host_1_ip_address = "172.20.10.3"
 		host_2_ip_address = "172.20.10.4"
 	}
 
 	ha_link_2 {
-		network_id = "DummyNetwork2"
-		subnet_id = "DummySubnet2"
+		network_id = "dummyNetworkID2"
+		subnet_id = "dummySubnetID2"
 		host_1_ip_address = "172.20.11.3"
 		host_2_ip_address = "172.20.11.4"
 	}
@@ -242,15 +242,15 @@ resource "ecl_security_network_based_device_ha_v4" "ha_1" {
 	host_2_az_group = "%s"
 
 	ha_link_1 {
-		network_id = "DummyNetwork1"
-		subnet_id = "DummySubnet1"
+		network_id = "dummyNetworkID1"
+		subnet_id = "dummySubnetID1"
 		host_1_ip_address = "172.20.10.3"
 		host_2_ip_address = "172.20.10.4"
 	}
 
 	ha_link_2 {
-		network_id = "DummyNetwork2"
-		subnet_id = "DummySubnet2"
+		network_id = "dummyNetworkID2"
+		subnet_id = "dummySubnetID2"
 		host_1_ip_address = "172.20.11.3"
 		host_2_ip_address = "172.20.11.4"
 	}
@@ -272,15 +272,15 @@ resource "ecl_security_network_based_device_ha_v4" "ha_1" {
 	host_2_az_group = "%s"
 
 	ha_link_1 {
-		network_id = "DummyNetwork1"
-		subnet_id = "DummySubnet1"
+		network_id = "dummyNetworkID1"
+		subnet_id = "dummySubnetID1"
 		host_1_ip_address = "172.20.10.3"
 		host_2_ip_address = "172.20.10.4"
 	}
 
 	ha_link_2 {
-		network_id = "DummyNetwork2"
-		subnet_id = "DummySubnet2"
+		network_id = "dummyNetworkID2"
+		subnet_id = "dummySubnetID2"
 		host_1_ip_address = "172.20.11.3"
 		host_2_ip_address = "172.20.11.4"
 	}
@@ -555,10 +555,10 @@ response:
                 "port_id": "port7",
                 "os_port_name": "port4-CES12136",
                 "os_port_id": "e233ef27-6ccd-4be9-8da5-1316788ecf6b",
-                "os_network_id": "a16627e2-1043-4cbb-b032-8a68221c9e60",
+                "os_network_id": "dummyNetwork-port2",
                 "os_port_status": "ACTIVE",
                 "os_mac_address": "fa:16:3e:79:0a:4a",
-                "os_subnet_id": "ea3085cd-8cbb-4b7b-871f-2a6514fabd33"
+                "os_subnet_id": "dummySubnet-port2"
               },
               {
                 "os_ip_address": "172.20.11.3",
@@ -609,10 +609,10 @@ response:
                 "port_id": "port7",
                 "os_port_name": "port4-CES12136",
                 "os_port_id": "e233ef27-6ccd-4be9-8da5-1316788ecf6b",
-                "os_network_id": "a16627e2-1043-4cbb-b032-8a68221c9e60",
+                "os_network_id": "dummyNetwork-port2",
                 "os_port_status": "ACTIVE",
                 "os_mac_address": "fa:16:3e:79:0a:4a",
-                "os_subnet_id": "ea3085cd-8cbb-4b7b-871f-2a6514fabd33"
+                "os_subnet_id": "dummySubnet-port2"
               },
               {
                 "os_ip_address": "172.20.11.3",
