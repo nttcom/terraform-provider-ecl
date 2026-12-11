@@ -186,14 +186,14 @@ func resourceSecurityNetworkBasedDeviceHAV4Read(d *schema.ResourceData, meta int
 	haLink1Info["host_2_ip_address"] = haLink1Host2IPAddress
 
 	haLink2Info := map[string]string{}
-	haLink1Info["network_id"] = haLink2NetworkID
-	haLink1Info["subnet_id"] = haLink2SubnetID
-	haLink1Info["host_1_ip_address"] = haLink2Host1IPAddress
-	haLink1Info["host_2_ip_address"] = haLink2Host2IPAddress
+	haLink2Info["network_id"] = haLink2NetworkID
+	haLink2Info["subnet_id"] = haLink2SubnetID
+	haLink2Info["host_1_ip_address"] = haLink2Host1IPAddress
+	haLink2Info["host_2_ip_address"] = haLink2Host2IPAddress
 
 	log.Printf("[DEBUG] Setting HA Link information into state.")
-	d.Set("ha_link_1", haLink1Info)
-	d.Set("ha_link_2", haLink2Info)
+	d.Set("ha_link_1", []map[string]string{haLink1Info})
+	d.Set("ha_link_2", []map[string]string{haLink2Info})
 
 	log.Printf("[DEBUG] Setting Port information into state.")
 	pClient, err := config.securityPortalV4Client(GetRegion(d, config))
@@ -265,7 +265,7 @@ func resourceSecurityNetworkBasedDeviceHAV4Read(d *schema.ResourceData, meta int
 		thisDeviceInterface["enable"] = "true"
 
 		vrrpIP := d.Get(fmt.Sprintf("port.%d.vrrp_ip_address", index1)).(string)
-		thisDeviceInterface["vrrp_ip_addess"] = vrrpIP
+		thisDeviceInterface["vrrp_ip_address"] = vrrpIP
 
 		thisDeviceInterface["host_1_ip_address"] = dev1.OSIPAddress
 		prefixDev1 := d.Get(fmt.Sprintf("port.%d.host_1_ip_address_prefix", index1)).(int)
@@ -277,7 +277,7 @@ func resourceSecurityNetworkBasedDeviceHAV4Read(d *schema.ResourceData, meta int
 				return fmt.Errorf("Error parsing host-2 device interface port number: %s", err)
 			}
 
-			if index2 != index1 {
+			if index2-4 != index1 {
 				continue
 			}
 			thisDeviceInterface["host_2_ip_address"] = dev2.OSIPAddress
@@ -296,6 +296,8 @@ func resourceSecurityNetworkBasedDeviceHAV4Read(d *schema.ResourceData, meta int
 		thisDeviceInterface["comment"] = comment
 
 		thisDeviceInterface["vrrp_id"] = d.Get(fmt.Sprintf("port.%d.vrrp_id", index1)).(string)
+		thisDeviceInterface["vrrp_grp_id"] = d.Get(fmt.Sprintf("port.%d.vrrp_grp_id", index1)).(string)
+		thisDeviceInterface["preempt"] = d.Get(fmt.Sprintf("port.%d.preempt", index1)).(string)
 
 		deviceInterfaces[index1] = thisDeviceInterface
 	}
