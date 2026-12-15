@@ -370,9 +370,10 @@ func getHADeviceByHostName(client *eclcloud.ServiceClient, hostName string, tena
 
 func getIDFromHostNames(ids []string) string {
 
-	rep := regexp.MustCompile(`^[A-Za-z]+`)
-	id1s := rep.ReplaceAllString(ids[0], "")
-	id2s := rep.ReplaceAllString(ids[1], "")
+	// Compare by the trailing number, e.g. 12085 of CES12085 and 10082 of NSD-v4-10082.
+	rep := regexp.MustCompile(`\d+$`)
+	id1s := rep.FindString(ids[0])
+	id2s := rep.FindString(ids[1])
 
 	id1i, _ := strconv.Atoi(id1s)
 	id2i, _ := strconv.Atoi(id2s)
